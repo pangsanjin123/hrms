@@ -17,7 +17,7 @@ public class EmployeeService {
     }
 
     public Employee findById(Integer id){
-        return employeeMapper.findById(id + 1);
+        return employeeMapper.findById(id);
     }
 
     public int add(Employee employee){
