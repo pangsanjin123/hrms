@@ -1,0 +1,33 @@
+### 查询全部员工
+GET http://localhost:8080/emp/list
+
+### 根据id查询员工
+GET http://localhost:8080/emp/1
+
+### 新增员工
+POST http://localhost:8080/emp/add
+Content-Type: application/json
+
+{
+  "name":"小王",
+  "gender":"男",
+  "age":21,
+  "phone":"13500001111",
+  "address":"东莞市"
+}
+
+### 修改员工
+PUT http://localhost:8080/emp/update
+Content-Type: application/json
+
+{
+  "id":1,
+  "name":"张三三",
+  "gender":"男",
+  "age":23,
+  "phone":"13800138001",
+  "address":"深圳市"
+}
+
+### 删除员工
+DELETE http://localhost:8080/emp/2

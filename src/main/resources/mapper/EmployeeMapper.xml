@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.hrms.mapper.EmployeeMapper">
+
+    <select id="findAll" resultType="com.example.hrms.entity.Employee">
+        select id,name,gender,age,phone,address from employee
+    </select>
+
+    <select id="findById" resultType="com.example.hrms.entity.Employee">
+        select id,name,gender,age,phone,address from employee where id=#{id}
+    </select>
+
+    <insert id="insert">
+        insert into employee(name,gender,age,phone,address)
+        values(#{name},#{gender},#{age},#{phone},#{address})
+    </insert>
+
+    <update id="update">
+        update employee set name=#{name},gender=#{gender},age=#{age},phone=#{phone},address=#{address}
+        where id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from employee where id=#{id}
+    </delete>
+
+</mapper>
