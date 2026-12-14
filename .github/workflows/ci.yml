@@ -20,7 +20,20 @@ jobs:
           cache: maven
 
       - name: 编译并运行单元测试 + 集成测试
-        run: mvn -B clean test
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            mvn -B clean test 2>&1 | tee build.log
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -eq 0 ]; then exit 0; fi
+            if grep -q "429" build.log; then
+              echo "Maven Central 限流(429)，15 秒后重试 ($i/3)"
+              sleep 15
+            else
+              exit "$rc"
+            fi
+          done
+          exit 1
 
       - name: 上传 Surefire 测试报告
         if: always()
